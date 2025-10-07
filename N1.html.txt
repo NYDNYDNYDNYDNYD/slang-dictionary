@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Сленг аудармасы 🔍</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      width: 300px;
+      padding: 10px 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    .result {
+      background: white;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      font-size: 18px;
+      display: none;
+    }
+
+    .emoji {
+      font-size: 28px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💬 Сленг — Қазақша аудармасы</h1>
+  <input type="text" id="search" placeholder="Мысалы: Имба, Бро, Кринж..." />
+
+  <div id="result" class="result"></div>
+
+  <script>
+    const data = {
+      "Чекать": { kz: "Тексеру, қарау", emoji: "👀" },
+      "Бро": { kz: "Дос, бауыр", emoji: "🤝" },
+      "Базар жок": { kz: "Әңгіме жоқ, дұрыс", emoji: "👍" },
+      "Фан": { kz: "Көңіл көтеру", emoji: "🎉" },
+      "Рипит": { kz: "Қайталалау", emoji: "🔁" },
+      "Слэй": { kz: "Өте стильді, сәтті шыққан", emoji: "💅" },
+      "Имба": { kz: "Өте мықты, күшті", emoji: "🔥" },
+      "Контент": { kz: "Мазмұн, видео не жазба", emoji: "📱" },
+      "Фэйспалм": { kz: "Ұялу, басын ұстау", emoji: "🤦" },
+      "Мем": { kz: "Әзіл сурет не видео", emoji: "😂" },
+      "Тим": { kz: "Топ, команда", emoji: "👥" },
+      "Паль": { kz: "Жасанды, жалған", emoji: "🧱" },
+      "Чилить": { kz: "Демалу", emoji: "🌴" },
+      "Рофл": { kz: "Әзіл, қалжың", emoji: "🤡" },
+      "Нуб": { kz: "Жаңадан бастаушы", emoji: "🎮" },
+      "Зашквар": { kz: "Ұят нәрсе", emoji: "🤢" },
+      "Агритесь": { kz: "Ашулану", emoji: "😡" },
+      "Пруф": { kz: "Дәлел", emoji: "🧳" },
+      "Лол": { kz: "Күлкілі", emoji: "😂" },
+      "Кринж": { kz: "Ұялу, ыңғайсыз жағдай", emoji: "😬" },
+      "Пр": { kz: "Сәлем", emoji: "👋" },
+      "Пон": { kz: "Түсінікті", emoji: "🤓" },
+      "Изи": { kz: "Оңай", emoji: "😌" },
+      "Краш": { kz: "Ұнатқан адам", emoji: "❤️" },
+      "Хайп": { kz: "Даңқ, танымалдық", emoji: "📢" },
+      "Хейтер": { kz: "Жек көретін адам", emoji: "😈" },
+      "Вайб": { kz: "Атмосфера, көңіл күй", emoji: "🌈" }
+    };
+
+    const input = document.getElementById("search");
+    const resultBox = document.getElementById("result");
+
+    input.addEventListener("keyup", () => {
+      const query = input.value.trim().toLowerCase();
+      resultBox.style.display = "none";
+
+      for (let key in data) {
+        if (key.toLowerCase() === query) {
+          resultBox.innerHTML = `<b>${key}</b><br>${data[key].kz}<div class="emoji">${data[key].emoji}</div>`;
+          resultBox.style.display = "block";
+          return;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
